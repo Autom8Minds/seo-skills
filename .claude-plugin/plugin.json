@@ -4,7 +4,7 @@
   "description": "Expert skills for SEO auditing, optimization, and strategy with seo-mcp",
   "author": {
     "name": "Anurag Kalita",
-    "url": "https://github.com/anurag-kalita"
+    "url": "https://github.com/Autom8Minds"
   },
   "license": "MIT",
   "keywords": [
@@ -20,6 +20,6 @@
     "mcp",
     "core-web-vitals"
   ],
-  "repository": "https://github.com/anurag-kalita/seo-skills",
-  "homepage": "https://github.com/anurag-kalita/seo-skills"
+  "repository": "https://github.com/Autom8Minds/seo-skills",
+  "homepage": "https://github.com/Autom8Minds/seo-skills"
 }

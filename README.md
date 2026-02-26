@@ -1,6 +1,6 @@
 # SEO Skills for Claude Code
 
-Expert Claude Code skills for comprehensive SEO — on-page, off-page, technical, local, content strategy, and schema markup. Powered by [seo-mcp](https://github.com/anurag-kalita/seo-mcp) MCP server.
+Expert Claude Code skills for comprehensive SEO — on-page, off-page, technical, local, content strategy, and schema markup. Powered by [seo-mcp](https://github.com/Autom8Minds/seo-mcp) MCP server.
 
 ## The 7 Skills
 
@@ -19,13 +19,13 @@ Expert Claude Code skills for comprehensive SEO — on-page, off-page, technical
 ### Claude Code (Recommended)
 
 ```bash
-/plugin install anurag-kalita/seo-skills
+/plugin install Autom8Minds/seo-skills
 ```
 
 ### Manual Installation
 
 ```bash
-git clone https://github.com/anurag-kalita/seo-skills.git ~/.claude/skills/seo-skills
+git clone https://github.com/Autom8Minds/seo-skills.git ~/.claude/skills/seo-skills
 ```
 
 ### Claude.ai
@@ -38,7 +38,7 @@ Download individual skill zips from the [dist/](dist/) folder and upload via **S
 - Claude Code, Claude.ai, or Claude API access
 
 ### Recommended
-- [seo-mcp](https://github.com/anurag-kalita/seo-mcp) MCP server installed — gives Claude real-time SEO analysis tools
+- [seo-mcp](https://github.com/Autom8Minds/seo-mcp) MCP server installed — gives Claude real-time SEO analysis tools
 
 ### MCP Configuration
 
@@ -126,4 +126,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## Author
 
-[Anurag Kalita](https://github.com/anurag-kalita)
+[Anurag Kalita](https://github.com/Autom8Minds)

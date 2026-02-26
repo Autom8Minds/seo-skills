@@ -3,7 +3,7 @@
 ## Method 1: Claude Code Plugin (Recommended)
 
 ```bash
-/plugin install anurag-kalita/seo-skills
+/plugin install Autom8Minds/seo-skills
 ```
 
 This installs all 7 skills at once.
@@ -11,7 +11,7 @@ This installs all 7 skills at once.
 ## Method 2: Manual Installation (Claude Code)
 
 ```bash
-git clone https://github.com/anurag-kalita/seo-skills.git ~/.claude/skills/seo-skills
+git clone https://github.com/Autom8Minds/seo-skills.git ~/.claude/skills/seo-skills
 ```
 
 ## Method 3: Individual Skills (Claude.ai)
