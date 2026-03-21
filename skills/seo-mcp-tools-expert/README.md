@@ -18,13 +18,13 @@ This skill activates when the user mentions: using seo-mcp tools, SEO audit, che
 | AUDIT_WORKFLOW_GUIDE.md | ~200 | Complete audit workflow with decision tree and progressive analysis |
 
 ## MCP Tools Covered
-All 20 seo-mcp tools:
-- 7 analysis tools (analyze_page, analyze_headings, analyze_images, analyze_internal_links, extract_schema, analyze_robots_txt, analyze_sitemap)
+All 25 seo-mcp tools:
+- 10 analysis tools (analyze_page, analyze_headings, analyze_images, analyze_internal_links, extract_schema, analyze_robots_txt, analyze_sitemap, audit_security_headers, analyze_url_structure, validate_hreflang)
 - 2 performance tools (check_core_web_vitals, check_mobile_friendly)
 - 4 research tools (research_keywords, analyze_serp, analyze_backlinks, analyze_domain_authority)
 - 3 GSC tools (gsc_performance, gsc_index_coverage, gsc_sitemaps)
 - 3 generation tools (generate_schema, generate_robots_txt, generate_meta_suggestions)
-- 1 documentation tool (seo_tools_documentation)
+- 3 crawler tools (crawl_site, crawl_status, crawl_results)
 
 ## Evaluation Scenarios
 1. Tool selection for "check my site SEO"

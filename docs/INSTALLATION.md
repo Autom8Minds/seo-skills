@@ -66,7 +66,7 @@ Add to your `.mcp.json` (project root or `~/.claude/.mcp.json`):
 
 | API Key | Tools Unlocked | How to Get |
 |---------|---------------|------------|
-| None needed | 13 tools (analysis, performance, generation) | N/A |
+| None needed | 19 tools (analysis, performance, generation, crawler) | N/A |
 | `PAGESPEED_API_KEY` | Higher rate limits for PageSpeed | [Google Cloud Console](https://console.cloud.google.com/) |
 | `DATAFORSEO_LOGIN` + `PASSWORD` | Keyword research, SERP analysis, backlinks, DA | [DataForSEO](https://app.dataforseo.com/) |
 | `MOZ_ACCESS_ID` + `SECRET_KEY` | Alternative for backlinks and DA | [Moz](https://moz.com/products/api) |

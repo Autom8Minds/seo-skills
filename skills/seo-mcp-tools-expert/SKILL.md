@@ -11,16 +11,19 @@ This skill teaches how to use seo-mcp MCP tools effectively. It does NOT teach S
 
 ## Tool Categories
 
-### A. Page Analysis (7 tools — always available, no API key needed)
+### A. Page Analysis (10 tools — always available, no API key needed)
 | Tool | Purpose | Speed |
 |------|---------|-------|
-| `analyze_page` | Comprehensive on-page SEO analysis | 2-5s |
+| `analyze_page` | Comprehensive on-page SEO analysis (includes Flesch-Kincaid readability, text-to-HTML ratio, thin content detection when includeContent=true) | 2-5s |
 | `analyze_headings` | Heading structure validation | 1-3s |
 | `analyze_images` | Image alt text, size, format audit | 2-10s |
 | `analyze_internal_links` | Link mapping, anchor text, broken links | 2-15s |
 | `extract_schema` | Structured data extraction + validation | 2-5s |
 | `analyze_robots_txt` | robots.txt parsing and analysis | 1-2s |
 | `analyze_sitemap` | XML sitemap validation | 2-10s |
+| `audit_security_headers` | HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, mixed content | 2-5s |
+| `analyze_url_structure` | URL length, depth, HTTPS, uppercase, underscores, parameters, file extensions | <1s |
+| `validate_hreflang` | Hreflang language codes, x-default, self-referencing, return link verification | 5-30s |
 
 ### B. Performance (2 tools — free, optional API key for higher limits)
 | Tool | Purpose | Speed |
@@ -49,6 +52,13 @@ This skill teaches how to use seo-mcp MCP tools effectively. It does NOT teach S
 | `generate_schema` | Create JSON-LD markup | <1s |
 | `generate_robots_txt` | Create robots.txt file | <1s |
 | `generate_meta_suggestions` | Suggest improved meta tags | 2-5s |
+
+### F. Site Crawler (3 tools — always available, no API key needed)
+| Tool | Purpose | Speed |
+|------|---------|-------|
+| `crawl_site` | Start BFS site crawl, returns crawl ID (async job pattern) | <1s (returns immediately) |
+| `crawl_status` | Check crawl progress (pages crawled/queued/errored) | <1s |
+| `crawl_results` | Aggregated issues, duplicates, redirect chains, per-page details | <1s |
 
 ### System (1 tool)
 | Tool | Purpose |
@@ -84,8 +94,33 @@ Step 6: generate_meta_suggestions(url, { targetKeyword: "..." })
 
 **Key:** Start with `analyze_page` — it's the broadest tool. Only drill down with specific tools if issues are found.
 
-### Workflow 2: Technical Site Audit
-**Use when:** User wants to audit the entire site's technical health.
+### Workflow 2: Full Site Crawl
+**Use when:** User wants to audit the entire site, find all issues, or detect duplicates/redirect chains.
+
+```
+Step 1: crawl_site(url, { maxPages: 100, maxDepth: 10 })
+  → Returns crawl ID immediately. Crawl runs in background.
+
+Step 2: crawl_status(crawlId)
+  → Poll progress. Repeat until state is "completed".
+
+Step 3: crawl_results(crawlId, { filter: "summary" })
+  → Get aggregated issues by type/severity, status code distribution
+
+Step 4: crawl_results(crawlId, { filter: "issues", severity: "high" })
+  → Get high/critical issues with page URLs
+
+Step 5: crawl_results(crawlId, { filter: "duplicates" })
+  → Find duplicate titles, descriptions, H1s, exact content duplicates
+
+Step 6: crawl_results(crawlId, { filter: "redirects" })
+  → Find redirect chains (>2 hops) and loops
+```
+
+**Key:** The crawler analyzes each page for SEO issues automatically. Use `crawl_results` with different filters to focus on specific problem areas.
+
+### Workflow 3: Technical Site Audit
+**Use when:** User wants to audit the entire site's technical health (without full crawl).
 
 ```
 Step 1: analyze_robots_txt(domain)
@@ -97,7 +132,10 @@ Step 2: analyze_sitemap(domain)
 Step 3: analyze_page(homepage, { followRedirects: true })
   → Check homepage technical elements
 
-Step 4: check_core_web_vitals(url, { strategy: "mobile", categories: ["performance", "seo"] })
+Step 4: audit_security_headers(homepage)
+  → Check HSTS, CSP, mixed content
+
+Step 5: check_core_web_vitals(url, { strategy: "mobile", categories: ["performance", "seo"] })
   → Get Core Web Vitals for key pages
 
 Step 5: check_mobile_friendly(url)
@@ -213,6 +251,48 @@ Step 3: extract_schema(url)  (after implementation)
 | `data` | object | required | Property values |
 | `validate` | boolean | true | Check Google requirements |
 
+### audit_security_headers
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `url` | string | required | Full URL |
+| `checkMixedContent` | boolean | true | Scan for HTTP resources on HTTPS pages |
+
+### analyze_url_structure
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `url` | string | required | URL to analyze |
+
+### validate_hreflang
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `url` | string | required | Full URL |
+| `checkReturnLinks` | boolean | true | Fetch targets and verify bidirectional links |
+| `maxReturnChecks` | number | 10 | Limit return link checks (each is a fetch) |
+
+### crawl_site
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `url` | string | required | Seed URL to start crawling |
+| `maxPages` | number | 100 | Maximum pages to crawl |
+| `maxDepth` | number | 10 | Maximum link depth |
+| `concurrency` | number | 5 | Parallel fetch requests |
+| `respectRobotsTxt` | boolean | true | Obey robots.txt rules |
+| `includePatterns` | string[] | [] | Regex — only matching URLs are crawled |
+| `excludePatterns` | string[] | [] | Regex — matching URLs are skipped |
+
+### crawl_status
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `crawlId` | string | required | Crawl ID from crawl_site |
+
+### crawl_results
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `crawlId` | string | required | Crawl ID from crawl_site |
+| `filter` | string | "summary" | "all", "issues", "duplicates", "redirects", "pages", "summary" |
+| `severity` | string | optional | Filter issues: "critical", "high", "medium", "low" |
+| `limit` | number | 50 | Max items per category |
+
 ---
 
 ## Common Mistakes
@@ -239,7 +319,7 @@ The keyword check is optional but very useful. Always ask the user for their tar
 ## API Key Configuration
 
 ### Always available (no keys needed)
-All 7 analysis tools, 2 performance tools, 3 generation tools, 1 documentation tool = **13 tools**
+All 10 analysis tools, 2 performance tools, 3 generation tools, 3 crawler tools, 1 documentation tool = **19 tools**
 
 ### Optional: PageSpeed API key
 Increases rate limits from 25 to 400 requests per 100 seconds.

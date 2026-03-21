@@ -14,34 +14,42 @@ This repository contains **7 complementary Claude Code skills** that teach AI as
 
 ## Available MCP Tools
 
-### Page Analysis (always available)
-- `analyze_page` — Comprehensive on-page SEO analysis with scoring
+### Page Analysis (always available — 10 tools)
+- `analyze_page` — Comprehensive on-page SEO analysis with scoring, Flesch-Kincaid readability, thin content detection
 - `analyze_headings` — Heading structure validation
 - `analyze_images` — Image alt text, size, format audit
 - `analyze_internal_links` — Link mapping, anchor text, broken links
 - `extract_schema` — Structured data extraction + validation
 - `analyze_robots_txt` — robots.txt parsing and analysis
 - `analyze_sitemap` — XML sitemap validation
+- `audit_security_headers` — HSTS, CSP, X-Frame-Options, X-Content-Type-Options, mixed content detection
+- `analyze_url_structure` — URL length, depth, uppercase, underscores, parameters, file extensions
+- `validate_hreflang` — Hreflang language codes, x-default, return link verification
 
-### Performance (free, optional API key)
+### Performance (free, optional API key — 2 tools)
 - `check_core_web_vitals` — LCP, INP, CLS + Lighthouse scores
 - `check_mobile_friendly` — Mobile usability evaluation
 
-### Research (requires DataForSEO/Moz API key)
+### Research (requires DataForSEO/Moz API key — 4 tools)
 - `research_keywords` — Search volume, difficulty, related keywords
 - `analyze_serp` — SERP features, top results
 - `analyze_backlinks` — Backlink profile, referring domains
 - `analyze_domain_authority` — DA/DR metrics
 
-### Google Search Console (requires OAuth2)
+### Google Search Console (requires OAuth2 — 3 tools)
 - `gsc_performance` — Clicks, impressions, CTR, position
 - `gsc_index_coverage` — Index status, errors
 - `gsc_sitemaps` — Sitemap submission status
 
-### Generation (always available)
+### Generation (always available — 3 tools)
 - `generate_schema` — Create JSON-LD markup
 - `generate_robots_txt` — Create robots.txt
 - `generate_meta_suggestions` — Suggest improved meta tags
+
+### Site Crawler (always available — 3 tools)
+- `crawl_site` — Start BFS site crawl, returns crawl ID (async job pattern)
+- `crawl_status` — Check crawl progress (pages crawled/queued/errored)
+- `crawl_results` — Aggregated issues, duplicate content, redirect chains, per-page data
 
 ### System
 - `seo_tools_documentation` — Tool docs and quick reference
@@ -49,9 +57,11 @@ This repository contains **7 complementary Claude Code skills** that teach AI as
 ## Critical Patterns
 
 - **Most common workflow:** `analyze_page` → drill down with specific tools → `generate_meta_suggestions`
-- **Always start with:** `analyze_page` for any URL analysis
+- **Site-wide audit:** `crawl_site` → `crawl_status` (poll) → `crawl_results` (retrieve issues, duplicates, redirects)
+- **Always start with:** `analyze_page` for single URL analysis, `crawl_site` for full site audit
 - **Performance testing:** Always test mobile first (mobile-first indexing)
 - **Schema workflow:** `extract_schema` → `generate_schema` → `extract_schema` (verify)
+- **Security check:** `audit_security_headers` for HSTS, CSP, mixed content
 
 ## Skill Activation
 

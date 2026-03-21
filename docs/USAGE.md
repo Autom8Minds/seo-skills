@@ -53,4 +53,4 @@ Claude will analyze all sites, compare on-page elements, and (with API keys) com
 1. **Be specific** — "Check the heading structure of this page" gets more targeted results than "check SEO"
 2. **Provide keywords** — when you mention your target keyword, tools like `analyze_headings` and `generate_meta_suggestions` give better results
 3. **Start broad, then narrow** — let Claude run `analyze_page` first, then ask to deep-dive into specific issues
-4. **API keys are optional** — 13 of 20 tools work without any API keys
+4. **API keys are optional** — 19 of 25 tools work without any API keys
