@@ -14,7 +14,7 @@ This repository contains **7 complementary Claude Code skills** that teach AI as
 
 ## Available MCP Tools
 
-### Page Analysis (always available — 10 tools)
+### Page Analysis (always available — 11 tools)
 - `analyze_page` — Comprehensive on-page SEO analysis with scoring, Flesch-Kincaid readability, thin content detection
 - `analyze_headings` — Heading structure validation
 - `analyze_images` — Image alt text, size, format audit
@@ -25,6 +25,7 @@ This repository contains **7 complementary Claude Code skills** that teach AI as
 - `audit_security_headers` — HSTS, CSP, X-Frame-Options, X-Content-Type-Options, mixed content detection
 - `analyze_url_structure` — URL length, depth, uppercase, underscores, parameters, file extensions
 - `validate_hreflang` — Hreflang language codes, x-default, return link verification
+- `audit_accessibility` — WCAG checks: lang, form labels, empty buttons/links, headings, ARIA, skip nav, tabindex
 
 ### Performance (free, optional API key — 2 tools)
 - `check_core_web_vitals` — LCP, INP, CLS + Lighthouse scores
@@ -46,10 +47,13 @@ This repository contains **7 complementary Claude Code skills** that teach AI as
 - `generate_robots_txt` — Create robots.txt
 - `generate_meta_suggestions` — Suggest improved meta tags
 
-### Site Crawler (always available — 3 tools)
+### Site Crawler (always available — 6 tools)
 - `crawl_site` — Start BFS site crawl, returns crawl ID (async job pattern)
 - `crawl_status` — Check crawl progress (pages crawled/queued/errored)
-- `crawl_results` — Aggregated issues, duplicate content, redirect chains, per-page data
+- `crawl_results` — Aggregated issues, duplicates, near-duplicates, redirect chains, orphan pages
+- `detect_orphan_pages` — Cross-reference crawl with sitemap for orphan/unlisted pages
+- `compare_crawls` — Diff two crawls: new/removed pages, changed elements, new/resolved issues
+- `list_crawls` — List all crawl sessions (in-memory + saved to disk)
 
 ### System
 - `seo_tools_documentation` — Tool docs and quick reference

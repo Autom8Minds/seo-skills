@@ -289,9 +289,29 @@ Step 3: extract_schema(url)  (after implementation)
 | Parameter | Type | Default | Notes |
 |-----------|------|---------|-------|
 | `crawlId` | string | required | Crawl ID from crawl_site |
-| `filter` | string | "summary" | "all", "issues", "duplicates", "redirects", "pages", "summary" |
+| `filter` | string | "summary" | "all", "issues", "duplicates", "near-duplicates", "redirects", "orphans", "pages", "summary" |
 | `severity` | string | optional | Filter issues: "critical", "high", "medium", "low" |
 | `limit` | number | 50 | Max items per category |
+
+### detect_orphan_pages
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `crawlId` | string | required | Crawl ID from crawl_site |
+| `sitemapUrl` | string | required | URL of the XML sitemap to cross-reference |
+
+### compare_crawls
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `crawlId1` | string | required | Older crawl ID (baseline) |
+| `crawlId2` | string | required | Newer crawl ID to compare against |
+
+### list_crawls
+No parameters. Returns all crawl sessions (in-memory + saved to disk).
+
+### audit_accessibility
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `url` | string | required | Full URL to audit for accessibility |
 
 ---
 
@@ -319,7 +339,7 @@ The keyword check is optional but very useful. Always ask the user for their tar
 ## API Key Configuration
 
 ### Always available (no keys needed)
-All 10 analysis tools, 2 performance tools, 3 generation tools, 3 crawler tools, 1 documentation tool = **19 tools**
+All 11 analysis tools, 2 performance tools, 3 generation tools, 6 crawler tools, 1 documentation tool = **23 tools**
 
 ### Optional: PageSpeed API key
 Increases rate limits from 25 to 400 requests per 100 seconds.

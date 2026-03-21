@@ -60,9 +60,12 @@ Copy `.mcp.json.example` to `.mcp.json` and configure:
 
 ## What You Can Do
 
-### Without any API keys (19 tools available)
+### Without any API keys (23 tools available)
 - Full on-page SEO audits (meta tags, headings, images, links)
-- Site crawling with BFS discovery, duplicate detection, redirect chain mapping
+- Site crawling with BFS discovery, near-duplicate detection, redirect chain mapping
+- Accessibility auditing (WCAG: lang, form labels, headings, ARIA, skip nav)
+- Orphan page detection (cross-reference crawl with sitemap)
+- Crawl comparison (diff two crawls over time)
 - Security header auditing (HSTS, CSP, mixed content)
 - URL structure analysis (length, depth, uppercase, underscores)
 - Hreflang validation (language codes, return links)
