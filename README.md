@@ -49,7 +49,7 @@ Copy `.mcp.json.example` to `.mcp.json` and configure:
   "mcpServers": {
     "seo-mcp": {
       "command": "npx",
-      "args": ["seo-mcp"],
+      "args": ["@autom8minds/seo-mcp"],
       "env": {
         "PAGESPEED_API_KEY": "optional-for-higher-rate-limits"
       }

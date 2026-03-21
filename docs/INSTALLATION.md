@@ -34,7 +34,7 @@ Add to your `.mcp.json` (project root or `~/.claude/.mcp.json`):
   "mcpServers": {
     "seo-mcp": {
       "command": "npx",
-      "args": ["seo-mcp"],
+      "args": ["@autom8minds/seo-mcp"],
       "env": {
         "MCP_MODE": "stdio"
       }
@@ -50,7 +50,7 @@ Add to your `.mcp.json` (project root or `~/.claude/.mcp.json`):
   "mcpServers": {
     "seo-mcp": {
       "command": "npx",
-      "args": ["seo-mcp"],
+      "args": ["@autom8minds/seo-mcp"],
       "env": {
         "MCP_MODE": "stdio",
         "PAGESPEED_API_KEY": "your-key",

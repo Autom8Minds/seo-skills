@@ -2,7 +2,7 @@
   "mcpServers": {
     "seo-mcp": {
       "command": "npx",
-      "args": ["seo-mcp"],
+      "args": ["@autom8minds/seo-mcp"],
       "env": {
         "MCP_MODE": "stdio",
         "PAGESPEED_API_KEY": "",
