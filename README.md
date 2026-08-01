@@ -19,8 +19,16 @@ Expert Claude Code skills for comprehensive SEO — on-page, off-page, technical
 ### Claude Code (Recommended)
 
 ```bash
-/plugin install Autom8Minds/seo-skills
+/plugin marketplace add Autom8Minds/seo-skills
+/plugin install seo-mcp-skills@seo-mcp-skills
 ```
+
+Both steps are required — `marketplace add` registers the catalog, `install` adds the plugin.
+
+> **If the first command fails with a key or permissions error:** GitHub `owner/repo`
+> shorthand clones over SSH by default. Run Claude Code with
+> `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` set, or use the full URL:
+> `/plugin marketplace add https://github.com/Autom8Minds/seo-skills.git`
 
 ### Manual Installation
 

@@ -3,10 +3,20 @@
 ## Method 1: Claude Code Plugin (Recommended)
 
 ```bash
-/plugin install Autom8Minds/seo-skills
+/plugin marketplace add Autom8Minds/seo-skills
+/plugin install seo-mcp-skills@seo-mcp-skills
 ```
 
-This installs all 7 skills at once.
+Both steps are required. `marketplace add` registers this repo as a plugin catalog;
+`install` then adds the plugin from it. Installing all 7 skills at once.
+
+> **If the first command fails with an SSH key or permissions error:** GitHub
+> `owner/repo` shorthand clones over SSH by default. Either start Claude Code with
+> `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` set, or use the full HTTPS URL:
+>
+> ```bash
+> /plugin marketplace add https://github.com/Autom8Minds/seo-skills.git
+> ```
 
 ## Method 2: Manual Installation (Claude Code)
 
